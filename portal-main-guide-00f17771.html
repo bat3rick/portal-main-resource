@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>稳定入口 · 斗球</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #faf7f2;
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: #2e2b28;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .page {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 252, 247, 0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 2.8rem 2.2rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.02);
+        }
+        @media (max-width: 480px) {
+            body { padding: 1rem 0.6rem; }
+            .page { padding: 1.8rem 1.2rem; border-radius: 20px; }
+        }
+
+        /* 开头短句 */
+        .opening {
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #4b4641;
+            border-left: 4px solid #c9b99a;
+            padding-left: 1.4rem;
+            margin-bottom: 2rem;
+        }
+        .opening span {
+            display: block;
+            margin-top: 0.3rem;
+            font-size: 0.95rem;
+            color: #8a837a;
+            font-weight: 300;
+        }
+
+        /* 承接段落 */
+        .intro-text {
+            font-size: 1rem;
+            margin-bottom: 2.4rem;
+            color: #3d3a36;
+            text-align: justify;
+        }
+        .intro-text strong {
+            font-weight: 600;
+            color: #6b5e4e;
+        }
+        .intro-text a {
+            color: #8a6f4c;
+            text-decoration: none;
+            border-bottom: 1px solid #d4c6b2;
+            transition: border-color 0.2s, color 0.2s;
+            font-weight: 500;
+        }
+        .intro-text a:hover {
+            color: #5d4c36;
+            border-bottom-color: #5d4c36;
+        }
+
+        /* 特点列表 — 卡片式 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 2.2rem 0 2.8rem;
+        }
+        @media (max-width: 540px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .feature-card {
+            background: #f5f0e9;
+            padding: 1.4rem 1.2rem 1.2rem 1.6rem;
+            border-radius: 18px;
+            border-left: 4px solid #cfc0a8;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            transition: background 0.15s;
+        }
+        .feature-card:hover {
+            background: #efe9df;
+        }
+        .feature-card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #4d4035;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.3px;
+        }
+        .feature-card p {
+            font-size: 0.94rem;
+            color: #5a5249;
+            line-height: 1.5;
+        }
+
+        /* 引用 / 提示块 */
+        .note-block {
+            background: #f2ede4;
+            border-radius: 20px;
+            padding: 1.5rem 1.8rem;
+            margin: 2.2rem 0 2rem;
+            border: 1px solid #e5dccf;
+            font-size: 0.98rem;
+            color: #3d3832;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+        }
+        .note-block .title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            color: #7b6c58;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .note-block .title::before {
+            content: "⏺";
+            font-size: 0.7rem;
+            opacity: 0.6;
+        }
+
+        /* 温和结尾 */
+        .closing {
+            margin-top: 2.6rem;
+            padding-top: 1.4rem;
+            border-top: 1px solid #e2d8cb;
+            font-size: 0.95rem;
+            color: #6b6258;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.7rem;
+        }
+        .closing p {
+            max-width: 70%;
+        }
+        .closing .tag {
+            font-size: 0.8rem;
+            color: #a69a89;
+            letter-spacing: 0.5px;
+            background: #e8e0d4;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e7ddd0;
+            margin: 1.8rem 0;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 开场短句 -->
+    <div class="opening">
+        一个安静的入口，比什么都重要。
+        <span>—— 斗球 · 持续可及</span>
+    </div>
+
+    <!-- 承接段落：从稳定入口和页面说明的角度展开 -->
+    <div class="intro-text">
+        <p>
+            无论你从哪条路过来，总希望打开某个地址时——它就在那里。不多解释，不绕弯子。<strong><a href="https://portal-main-douqiu.com">斗球</a></strong> 这个站点，正是扮演了这样一座朴素的“前门”。没有弹窗的喧哗，没有一拥而上的按钮，它只是安静地告诉你：从这里可以继续。
+        </p>
+        <p style="margin-top: 0.8rem;">
+            站点本身保持了极简的“告示牌”风格：一级页面，一条明确的指向，其余信息都收纳在背景里。我们把它看作一个<strong>稳定的落点</strong>，尤其是当你需要快速定位、不想被多余步骤干扰的时候。
+        </p>
+    </div>
+
+    <!-- 特点列表：简练卡片 -->
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>直截了当</h3>
+            <p>首页就是“门牌号”，没有多层跳转。你看到的，就是你能用的。</p>
+        </div>
+        <div class="feature-card">
+            <h3>视觉干净</h3>
+            <p>低饱和背景、克制的字体、无强制弹窗。适合长时间停留或快速路过。</p>
+        </div>
+        <div class="feature-card">
+            <h3>低负荷访问</h3>
+            <p>页面体积控制得很轻，不加载无关脚本。移动端、弱网环境也从容。</p>
+        </div>
+        <div class="feature-card">
+            <h3>指向明确</h3>
+            <p>所有注意力都留给一个核心链接——<a href="https://portal-main-douqiu.com" style="color:#6b5e4e; text-decoration: underline; text-underline-offset: 2px;">斗球</a>，不分散，不混淆。</p>
+        </div>
+    </div>
+
+    <!-- 提示框（引用块风格） -->
+    <div class="note-block">
+        <div class="title">一点使用上的提醒</div>
+        <p>
+            如果你是通过收藏夹、备忘录或是朋友的分享来到这个页面，可以放心把 <strong><a href="https://portal-main-douqiu.com" style="color:#6b5e4e; text-decoration: underline; text-underline-offset: 2px;">斗球</a></strong> 当作一个长期的起点。它不是为了追赶潮流而设计，恰恰相反——它刻意去掉了那些“运营感”。保持稳定，就是它最大的风格。
+        </p>
+        <p style="margin-top: 0.6rem;">
+            建议把地址保存在一个顺手的位置，毕竟好记的入口值得留一个固定席位。
+        </p>
+    </div>
+
+    <!-- 温和结尾 + FAQ摘要式 -->
+    <div class="closing">
+        <p>
+            这个页面本身没有隐藏菜单，也没有复杂的叙事。<br>
+            只是一个入口，一个说明。如果你愿意，现在就可以从<a href="https://portal-main-douqiu.com" style="color:#6b5e4e; font-weight: 500; text-decoration: underline; text-underline-offset: 2px;">斗球</a>开始。
+        </p>
+        <span class="tag"># 稳定入口</span>
+    </div>
+
+    <!-- 极简 FAQ 摘要（作为补充） -->
+    <hr>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem 1.5rem; font-size: 0.9rem; color: #6f665b; justify-content: space-between;">
+        <div><span style="font-weight: 500; color:#534a40;">常见疑问</span> · 页面会频繁变动吗？<br>不会，它被设计成长期稳定的样子。</div>
+        <div><span style="font-weight: 500; color:#534a40;">关于链接</span> · 唯一指向的就是 <a href="https://portal-main-douqiu.com" style="color:#7b6c58; text-decoration: underline; text-underline-offset: 2px;">斗球</a>，干净直接。</div>
+        <div><span style="font-weight: 500; color:#534a40;">移动端</span> · 适配良好，无需缩放。</div>
+    </div>
+
+</div>
+</body>
+</html>
